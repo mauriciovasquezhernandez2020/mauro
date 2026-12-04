@@ -19,18 +19,18 @@ Promise.all([
 /* Formato vertical 3:4 (1080 × 1440). Citas: Biblia de Jerusalén. */
 export const W = 1080, H = 1440;
 export const FIRMA = "Mauricio Vásquez";
-const TITULO = "'Playfair Display', Georgia, serif";
-const CUERPO = "Montserrat, Inter, Arial, sans-serif";
-const SCRIPT = "'Great Vibes', cursive";
+export const TITULO = "'Playfair Display', Georgia, serif";
+export const CUERPO = "Montserrat, Inter, Arial, sans-serif";
+export const SCRIPT = "'Great Vibes', cursive";
 
 /* Contorno + resplandor: la letra resalta sobre cualquier fondo */
-const resalte = (glow = "rgba(255,200,110,0.55)"): React.CSSProperties => ({
+export const resalte = (glow = "rgba(255,200,110,0.55)"): React.CSSProperties => ({
   WebkitTextStroke: "3px rgba(10,6,20,0.85)",
   paintOrder: "stroke fill",
   textShadow: `0 6px 18px rgba(0,0,0,0.9), 0 0 36px ${glow}`,
 });
 
-const Escena: React.FC<{ dur: number; last?: boolean; children: React.ReactNode }> = ({ dur, last, children }) => {
+export const Escena: React.FC<{ dur: number; last?: boolean; children: React.ReactNode }> = ({ dur, last, children }) => {
   const f = useCurrentFrame();
   const opacity = interpolate(f, [0, 20, dur - (last ? 45 : 20), dur], [0, 1, 1, 0], clamp);
   return (
@@ -42,7 +42,7 @@ const Escena: React.FC<{ dur: number; last?: boolean; children: React.ReactNode 
   );
 };
 
-const T: React.FC<{
+export const T: React.FC<{
   start: number; end: number; top: number; size?: number; color?: string; italic?: boolean;
   font?: "titulo" | "cuerpo" | "script"; children: React.ReactNode;
 }> = ({ start, end, top, size = 78, color = "#fff", italic, font = "titulo", children }) => {
@@ -64,7 +64,7 @@ const T: React.FC<{
   );
 };
 
-const Cita: React.FC<{ start: number; end: number; top: number; texto: string; ref_: string; size?: number }> = ({ start, end, top, texto, ref_, size = 56 }) => {
+export const Cita: React.FC<{ start: number; end: number; top: number; texto: string; ref_: string; size?: number }> = ({ start, end, top, texto, ref_, size = 56 }) => {
   const lineas = Math.ceil((texto.length * size * 0.5) / 900);
   return (
     <>
@@ -75,14 +75,14 @@ const Cita: React.FC<{ start: number; end: number; top: number; texto: string; r
 };
 
 /* Cielo y nieve originales son 1920×1080: se escalan para cubrir 1080×1440 */
-const CieloV: React.FC<{ top: string; bottom: string; estrellas?: number }> = (p) => (
+export const CieloV: React.FC<{ top: string; bottom: string; estrellas?: number }> = (p) => (
   <AbsoluteFill style={{ background: `linear-gradient(180deg, ${p.top} 0%, ${p.bottom} 100%)` }}>
     <div style={{ position: "absolute", left: -420, top: 0, width: 1920, height: 1080, transform: "scale(1.34)", transformOrigin: "50% 0" }}>
       <Cielo {...p} />
     </div>
   </AbsoluteFill>
 );
-const NieveV: React.FC<{ n?: number; opacity?: number }> = (p) => (
+export const NieveV: React.FC<{ n?: number; opacity?: number }> = (p) => (
   <div style={{ position: "absolute", left: -420, top: 0, width: 1920, height: 1080, transform: "scale(1.34)", transformOrigin: "50% 0" }}>
     <Nieve {...p} />
   </div>
