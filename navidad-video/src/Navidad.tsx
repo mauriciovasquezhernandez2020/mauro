@@ -4,10 +4,10 @@ import {
   useCurrentFrame, useVideoConfig,
 } from "remotion";
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const SERIF = "Georgia, 'Bitstream Charter', Caladea, 'FreeSerif', serif";
 const SANS = "Inter, 'Helvetica Neue', Arial, sans-serif";
-const GOLD = "#f6d58e";
+export const GOLD = "#f6d58e";
 
 /* ---------------------------------- utilidades ---------------------------------- */
 
@@ -54,7 +54,7 @@ const Cita: React.FC<{ start: number; end: number; texto: string; ref_: string; 
   </>
 );
 
-const Cielo: React.FC<{ top: string; bottom: string; estrellas?: number }> = ({ top, bottom, estrellas = 160 }) => {
+export const Cielo: React.FC<{ top: string; bottom: string; estrellas?: number }> = ({ top, bottom, estrellas = 160 }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${top} 0%, ${bottom} 100%)` }}>
@@ -70,7 +70,7 @@ const Cielo: React.FC<{ top: string; bottom: string; estrellas?: number }> = ({ 
   );
 };
 
-const Nieve: React.FC<{ n?: number; opacity?: number }> = ({ n = 90, opacity = 0.85 }) => {
+export const Nieve: React.FC<{ n?: number; opacity?: number }> = ({ n = 90, opacity = 0.85 }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -87,7 +87,7 @@ const Nieve: React.FC<{ n?: number; opacity?: number }> = ({ n = 90, opacity = 0
   );
 };
 
-const Estrella: React.FC<{ x: number; y: number; size: number; glow?: number }> = ({ x, y, size, glow = 1 }) => {
+export const Estrella: React.FC<{ x: number; y: number; size: number; glow?: number }> = ({ x, y, size, glow = 1 }) => {
   const f = useCurrentFrame();
   const pulse = 1 + 0.06 * Math.sin(f / 10);
   const s = size * pulse;
@@ -115,7 +115,7 @@ const Estrella: React.FC<{ x: number; y: number; size: number; glow?: number }> 
 };
 
 /** Silueta de persona. (x, y) = pies. */
-const Persona: React.FC<{ x: number; y: number; h: number; color?: string; velo?: boolean; baston?: boolean; flip?: boolean; inclina?: number }> = ({
+export const Persona: React.FC<{ x: number; y: number; h: number; color?: string; velo?: boolean; baston?: boolean; flip?: boolean; inclina?: number }> = ({
   x, y, h, color = "#0b0a14", velo, baston, flip, inclina = 0,
 }) => {
   const hr = h * 0.085, sy = y - h + hr * 2.3, w = h * 0.3;
@@ -129,7 +129,7 @@ const Persona: React.FC<{ x: number; y: number; h: number; color?: string; velo?
   );
 };
 
-const Oveja: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+export const Oveja: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g fill="#0b0a14">
     <ellipse cx={x} cy={y - 22 * s} rx={34 * s} ry={20 * s} />
     <ellipse cx={x + 34 * s} cy={y - 30 * s} rx={11 * s} ry={8 * s} />
@@ -137,7 +137,7 @@ const Oveja: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) 
   </g>
 );
 
-const Luz: React.FC<{ x: number; y: number; r: number; color: string; o?: number }> = ({ x, y, r, color, o = 0.8 }) => (
+export const Luz: React.FC<{ x: number; y: number; r: number; color: string; o?: number }> = ({ x, y, r, color, o = 0.8 }) => (
   <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%",
     background: `radial-gradient(circle, ${color} 0%, transparent 70%)`, opacity: o }} />
 );
@@ -230,7 +230,7 @@ const E3Nacimiento: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const Arbol: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+export const Arbol: React.FC<{ x: number; y: number }> = ({ x, y }) => {
   const f = useCurrentFrame();
   const cols = ["#ff5a5a", "#ffd34d", "#6fd3ff", "#9dff7a", "#ff9de2"];
   return (
