@@ -102,8 +102,9 @@ const S1Historia: React.FC<{ dur: number }> = ({ dur }) => (
     <T start={60} end={180} top={480} size={40} italic color={CREMA}>Bula Ineffabilis Deus</T>
     <T start={185} end={345} top={130} size={66}>Según la tradición más difundida, los fieles celebraron la noticia</T>
     <T start={215} end={345} top={430} size={66} color={ORO_CLARO}>encendiendo velas y faroles.</T>
-    <T start={350} end={dur} top={130} size={66}>Desde entonces, la noche del 7 de diciembre,</T>
-    <T start={380} end={dur} top={350} size={66} color={ORO_CLARO}>Colombia ilumina ventanas, balcones y andenes.</T>
+    <T start={350} end={dur} top={110} size={66}>Desde entonces, en la noche de velitas,</T>
+    <T start={380} end={dur} top={290} size={66} color={ORO_CLARO}>Colombia ilumina ventanas, balcones y andenes.</T>
+    <T start={410} end={dur} top={560} size={38} font="cuerpo" color={CREMA}>EN MEDELLÍN Y ANTIOQUIA: EL 7 Y EL 8 DE DICIEMBRE</T>
   </Escena>
 );
 
@@ -171,9 +172,12 @@ const S4Mensaje: React.FC<{ dur: number }> = ({ dur }) => (
       <Vela x={540} y={1290} h={360} w={90} seed={1} />
       <rect x={0} y={1290} width={W} height={150} fill="#0a0f1d" />
     </svg>
-    <Cita start={10} end={190} top={160} size={84} texto="Vosotros sois la luz del mundo" ref_="MATEO 5,14 · BIBLIA DE JERUSALÉN" />
-    <T start={195} end={dur} top={110} size={62}>Que tu vela no sea solo adorno:</T>
-    <T start={225} end={dur} top={300} size={52} italic color={ORO_CLARO}>reconcíliate, visita al que está solo, comparte el pan.</T>
+    <Cita start={10} end={170} top={160} size={84} texto="Vosotros sois la luz del mundo" ref_="MATEO 5,14 · BIBLIA DE JERUSALÉN" />
+    <T start={175} end={330} top={110} size={66}>Que tu vela no sea solo adorno:</T>
+    <T start={205} end={330} top={330} size={54} italic color={ORO_CLARO}>reconcíliate y visita al que está solo.</T>
+    <T start={335} end={490} top={110} size={70}>No des una limosna desde lejos:</T>
+    <T start={365} end={490} top={330} size={80} color={ORO_CLARO}>invita a un pobre a tu mesa.</T>
+    <Cita start={495} end={dur} top={130} size={64} texto="Cuando des un banquete, llama a los pobres, a los lisiados, a los cojos, a los ciegos" ref_="LUCAS 14,13 · BIBLIA DE JERUSALÉN" />
     <T start={300} end={dur} top={1310} size={36} font="cuerpo" color={CREMA}>Enciéndela con tus niños… y cuídalos del fuego.</T>
   </Escena>
 );
@@ -190,7 +194,7 @@ const S5Cierre: React.FC<{ dur: number }> = ({ dur }) => {
         {FILA(5, 1180, 340, 740).map((p, i) => <Vela key={i} x={p.x} y={p.y} h={90} w={26} seed={i} on={interpolate(f, [i * 8, i * 8 + 10], [0, 1], clamp)} />)}
       </svg>
       <T start={5} end={dur} top={190} size={86}>¿Por quién encenderás tu vela</T>
-      <T start={30} end={dur} top={410} size={86} color={ORO_CLARO}>este 7 de diciembre?</T>
+      <T start={30} end={dur} top={410} size={86} color={ORO_CLARO}>en esta noche de velitas?</T>
       <T start={70} end={dur} top={630} size={34} font="cuerpo" color={CREMA}>Escríbelo en los comentarios</T>
       <div style={{ position: "absolute", bottom: 70, width: "100%", textAlign: "center", opacity: s, transform: `translateY(${(1 - s) * 30}px)` }}>
         <div style={{ width: 360, height: 3, background: ORO, margin: "0 auto 26px" }} />
@@ -202,7 +206,7 @@ const S5Cierre: React.FC<{ dur: number }> = ({ dur }) => {
 };
 
 const ESCENAS: [React.FC<{ dur: number }>, number][] = [
-  [S0Gancho, 150], [S1Historia, 510], [S2Significado, 510], [S3Contexto, 600], [S4Mensaje, 570], [S5Cierre, 360],
+  [S0Gancho, 150], [S1Historia, 510], [S2Significado, 510], [S3Contexto, 540], [S4Mensaje, 630], [S5Cierre, 360],
 ];
 
 export const Velitas: React.FC = () => {
@@ -228,7 +232,7 @@ export const PortadaVelitas: React.FC = () => (
     <Calle encendidoDesde={-200} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 50%)" }} />
     <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center" }}>
-      <div style={{ fontFamily: CUERPO, fontWeight: 800, fontSize: 36, color: CREMA, letterSpacing: 8, ...resalte() }}>7 DE DICIEMBRE</div>
+      <div style={{ fontFamily: CUERPO, fontWeight: 800, fontSize: 36, color: CREMA, letterSpacing: 8, ...resalte() }}>7 Y 8 DE DICIEMBRE</div>
       <div style={{ fontFamily: TITULO, fontWeight: 900, fontSize: 132, color: ORO_CLARO, lineHeight: 1.02, marginTop: 20, ...resalte("rgba(232,196,120,0.75)") }}>
         Día de las<br />Velitas
       </div>
