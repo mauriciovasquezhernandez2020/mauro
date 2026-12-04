@@ -4,10 +4,13 @@ import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, E
 const GOLD = 'linear-gradient(180deg,#fff0b0 0%,#e8c068 45%,#b07c22 100%)';
 const FADE = 18;
 
-type Escena = {img: string; dur: number; origen: string; texto: string; sub?: string; grande?: boolean};
+type Escena = {img: string; dur: number; origen: string; texto: string; sub?: string; grande?: boolean; lugar?: string; inmediato?: boolean};
 
 // Las fotos se muestran sin alterar colores: solo acercamiento lento.
+const LUGAR = 'Capilla · Terminal de buses de Cali';
 const ESCENAS: Escena[] = [
+  // Portada: visible desde el primer fotograma (sirve de miniatura del Short)
+  {img: 'custodia.jpg', dur: 75, origen: '52% 30%', texto: 'ADORA A JESÚS', sub: 'Él está realmente presente', lugar: LUGAR, grande: true, inmediato: true},
   {img: 'custodia.jpg', dur: 120, origen: '52% 30%', texto: '¿Sabes quién está aquí?'},
   {img: 'custodia.jpg', dur: 120, origen: '52% 34%', texto: 'No es un símbolo.'},
   {img: 'sagrario-cerca.jpg', dur: 120, origen: '50% 42%', texto: 'Es Jesús.', sub: 'Vivo. Presente.'},
@@ -16,7 +19,7 @@ const ESCENAS: Escena[] = [
   {img: 'carmen.jpg', dur: 120, origen: '45% 35%', texto: 'Te espera en silencio,', sub: 'en cada sagrario.'},
   {img: 'eufrasia.jpg', dur: 150, origen: '45% 30%', texto: '«Un alma vale más que un mundo»', sub: 'Santa María Eufrasia Pelletier'},
   {img: 'sagrario-cerca.jpg', dur: 150, origen: '50% 45%', texto: 'No necesitas palabras perfectas.', sub: 'Solo ven… y quédate con Él.'},
-  {img: 'custodia.jpg', dur: 180, origen: '52% 36%', texto: 'ADORA A JESÚS', sub: 'Ve a visitarlo hoy', grande: true},
+  {img: 'custodia.jpg', dur: 180, origen: '52% 36%', texto: 'ADORA A JESÚS', sub: 'Ve a visitarlo hoy', lugar: LUGAR, grande: true},
 ];
 export const TOTAL = ESCENAS.reduce((a, e) => a + e.dur, 0) - FADE * (ESCENAS.length - 1);
 
@@ -36,10 +39,10 @@ const Ornamento: React.FC = () => (
 
 const EscenaView: React.FC<{e: Escena}> = ({e}) => {
   const f = useCurrentFrame();
-  const opac = interpolate(f, [0, FADE, e.dur - FADE, e.dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const opac = interpolate(f, [0, FADE, e.dur - FADE, e.dur], [e.inmediato ? 1 : 0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const zoom = interpolate(f, [0, e.dur], [1, 1.12]);
-  const tIn = interpolate(f, [10, 35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const sIn = interpolate(f, [30, 55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tIn = e.inmediato ? 1 : interpolate(f, [10, 35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const sIn = e.inmediato ? 1 : interpolate(f, [30, 55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{opacity: opac}}>
       <div style={{position: 'absolute', left: 80, top: 250, width: 920, height: 1227, padding: 10,
@@ -48,9 +51,10 @@ const EscenaView: React.FC<{e: Escena}> = ({e}) => {
           <Img src={staticFile(e.img)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, transformOrigin: e.origen}} />
         </div>
       </div>
-      <div style={{position: 'absolute', top: 1520, width: '100%', opacity: tIn, transform: `translateY(${(1 - tIn) * 30}px)`}}>
+      <div style={{position: 'absolute', top: e.lugar ? 1505 : 1520, width: '100%', opacity: tIn, transform: `translateY(${(1 - tIn) * 30}px)`}}>
         <TextoOro size={e.grande ? 104 : 70}>{e.texto}</TextoOro>
         {e.sub && <div style={{opacity: sIn, marginTop: 18}}><TextoOro size={e.grande ? 64 : 54} italic weight={400}>{e.sub}</TextoOro></div>}
+        {e.lugar && <div style={{opacity: sIn, marginTop: 26}}><TextoOro size={42} weight={700}>{e.lugar}</TextoOro></div>}
       </div>
     </AbsoluteFill>
   );
