@@ -1,0 +1,3 @@
+{"name":"video-adoracion","private":true,"scripts":{"render":"remotion render src/index.ts Adoracion out/adoracion-short.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"},
+"dependencies":{"remotion":"4.0.242","@remotion/cli":"4.0.242","react":"18.3.1","react-dom":"18.3.1"},
+"devDependencies":{"typescript":"5.6.3","@types/react":"18.3.12"}}
