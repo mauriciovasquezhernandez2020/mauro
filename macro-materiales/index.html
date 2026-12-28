@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Macro Materiales gestión</title>
+<meta name="claude:search" content="Panel de gestión para una distribuidora de hierro y materiales de construcción. Permite tomar pedidos, controlar despachos y remisiones, registrar costos y gastos, ver la utilidad del mes, llevar la cartera y crear piezas publicitarias para WhatsApp, Facebook e Instagram. Diseño grafito y amarillo, pensado para celular. También: ERP pequeño, CRM, control de ventas, estudio de publicidad.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Macro Materiales, ir al inicio">
+    <svg viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><rect width="120" height="120" rx="16" fill="#FFC20E"/><path d="M30 94V30l30 36 30-36v64" fill="none" stroke="#16181B" stroke-width="15"/><path d="M22 46l16-6M22 60l16-6M22 74l16-6M22 88l16-6M82 46l16-6M82 60l16-6M82 74l16-6M82 88l16-6" stroke="#FFC20E" stroke-width="3"/></svg>
+    <span><b>MACRO</b><i>MATERIALES</i></span>
+  </a>
+  <nav class="sec" aria-label="Datos base"><a href="#clientes">Clientes</a><a href="#precios">Precios</a></nav>
+</header>
+<nav class="tabs" aria-label="Secciones">
+  <a href="#inicio">Inicio</a><a href="#pedidos">Pedidos</a><a href="#despachos">Despachos</a><a href="#utilidad">Utilidad</a><a href="#publicidad">Publicidad</a>
+</nav>
+<div id="aviso" role="status" hidden></div>
+<main id="vista"><p class="vacio">Cargando tus datos…</p></main>
+<dialog id="dlg" aria-labelledby="dlgt"><form id="frm" novalidate></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="calculos.js"></script>
+<script src="fotos.js"></script>
+<script src="piezas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
