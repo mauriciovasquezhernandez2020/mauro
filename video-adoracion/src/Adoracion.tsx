@@ -11,7 +11,7 @@ const LUGAR = 'Capilla · Terminal de buses de Cali';
 const ESCENAS: Escena[] = [
   // Portada: visible desde el primer fotograma (sirve de miniatura del Short)
   {img: 'custodia.jpg', dur: 75, origen: '52% 30%', texto: 'ADORA A JESÚS', sub: 'Él está realmente presente', lugar: LUGAR, grande: true, inmediato: true},
-  {img: 'custodia.jpg', dur: 120, origen: '52% 30%', texto: '¿Sabes quién está aquí?'},
+  {img: 'custodia.jpg', dur: 120, origen: '52% 30%', texto: '¿Vas de viaje?', sub: 'Él te espera aquí.'},
   {img: 'custodia.jpg', dur: 120, origen: '52% 34%', texto: 'No es un símbolo.'},
   {img: 'sagrario-cerca.jpg', dur: 120, origen: '50% 42%', texto: 'Es Jesús.', sub: 'Vivo. Presente.'},
   {img: 'sagrario.jpg', dur: 150, origen: '50% 48%', texto: '«Yo soy el pan vivo bajado del cielo»', sub: 'Jn 6,51'},
